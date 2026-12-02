@@ -1,8 +1,9 @@
 resource "databricks_storage_credential" "this" {
-  name          = coalesce(var.storage_credential_name, "${var.iam_role_name}-creds")
-  metastore_id  = var.metastore_id
-  force_update  = true
-  force_destroy = true
+  name           = coalesce(var.storage_credential_name, "${var.iam_role_name}-creds")
+  metastore_id   = var.metastore_id
+  force_update   = true
+  force_destroy  = true
+  isolation_mode = var.isolation_mode
 
   aws_iam_role {
     role_arn = "arn:aws:iam::${var.aws_account_id}:role/${var.iam_role_name}"
@@ -31,9 +32,8 @@ resource "aws_iam_policy" "this" {
 }
 
 resource "aws_iam_role" "this" {
-  name               = var.iam_role_name
-  assume_role_policy = data.databricks_aws_unity_catalog_assume_role_policy.this.json
-
+  name                 = var.iam_role_name
+  assume_role_policy   = data.databricks_aws_unity_catalog_assume_role_policy.this.json
   permissions_boundary = var.iam_role_boundary_arn
 }
 
@@ -43,3 +43,4 @@ resource "aws_iam_role_policy_attachment" "this" {
   role       = aws_iam_role.this.name
   policy_arn = aws_iam_policy.this[each.key].arn
 }
+
