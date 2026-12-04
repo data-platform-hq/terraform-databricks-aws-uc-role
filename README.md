@@ -42,7 +42,8 @@ No modules.
 | <a name="input_bucket_names"></a> [bucket\_names](#input\_bucket\_names) | A map of bucket names to their IDs | `map(string)` | n/a | yes |
 | <a name="input_iam_role_boundary_arn"></a> [iam\_role\_boundary\_arn](#input\_iam\_role\_boundary\_arn) | The ARN of the IAM permissions boundary | `string` | n/a | yes |
 | <a name="input_iam_role_name"></a> [iam\_role\_name](#input\_iam\_role\_name) | The name of the IAM role | `string` | n/a | yes |
-| <a name="input_metastore_id"></a> [metastore\_id](#input\_metastore\_id) | The ID of the Databricks metastore | `string` | n/a | yes |
+| <a name="input_isolation_mode"></a> [isolation\_mode](#input\_isolation\_mode) | Isolation mode for the storage credential. ISOLATION\_MODE\_ISOLATED or ISOLATION\_MODE\_OPEN. | `string` | `"ISOLATION_MODE_OPEN"` | no |
+| <a name="input_metastore_id"></a> [metastore\_id](#input\_metastore\_id) | The ID of the Databricks metastore. Optional when provider is scoped to a workspace. | `string` | `null` | no |
 | <a name="input_storage_credential_name"></a> [storage\_credential\_name](#input\_storage\_credential\_name) | The name of the Databricks storage credential. | `string` | `null` | no |
 
 ## Outputs

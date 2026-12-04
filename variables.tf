@@ -14,8 +14,9 @@ variable "iam_role_boundary_arn" {
 }
 
 variable "metastore_id" {
-  description = "The ID of the Databricks metastore"
+  description = "The ID of the Databricks metastore. Optional when provider is scoped to a workspace."
   type        = string
+  default     = null
 }
 
 variable "iam_role_name" {
@@ -27,4 +28,10 @@ variable "storage_credential_name" {
   description = "The name of the Databricks storage credential."
   type        = string
   default     = null
+}
+
+variable "isolation_mode" {
+  description = "Isolation mode for the storage credential. ISOLATION_MODE_ISOLATED or ISOLATION_MODE_OPEN."
+  type        = string
+  default     = "ISOLATION_MODE_OPEN"
 }
