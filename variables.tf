@@ -35,9 +35,3 @@ variable "isolation_mode" {
   type        = string
   default     = "ISOLATION_MODE_OPEN"
 }
-
-variable "tags" {
-  description = "A map of tags to assign to AWS resources."
-  type        = map(string)
-  default     = {}
-}

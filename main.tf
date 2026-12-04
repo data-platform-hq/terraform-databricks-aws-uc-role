@@ -29,14 +29,12 @@ resource "aws_iam_policy" "this" {
 
   name   = each.value
   policy = data.databricks_aws_unity_catalog_policy.this[each.key].json
-  tags   = var.tags
 }
 
 resource "aws_iam_role" "this" {
   name                 = var.iam_role_name
   assume_role_policy   = data.databricks_aws_unity_catalog_assume_role_policy.this.json
   permissions_boundary = var.iam_role_boundary_arn
-  tags                 = var.tags
 }
 
 resource "aws_iam_role_policy_attachment" "this" {
