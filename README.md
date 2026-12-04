@@ -45,7 +45,6 @@ No modules.
 | <a name="input_isolation_mode"></a> [isolation\_mode](#input\_isolation\_mode) | Isolation mode for the storage credential. ISOLATION\_MODE\_ISOLATED or ISOLATION\_MODE\_OPEN. | `string` | `"ISOLATION_MODE_OPEN"` | no |
 | <a name="input_metastore_id"></a> [metastore\_id](#input\_metastore\_id) | The ID of the Databricks metastore. Optional when provider is scoped to a workspace. | `string` | `null` | no |
 | <a name="input_storage_credential_name"></a> [storage\_credential\_name](#input\_storage\_credential\_name) | The name of the Databricks storage credential. | `string` | `null` | no |
-| <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to assign to AWS resources. | `map(string)` | `{}` | no |
 
 ## Outputs
 
